@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d19">
+  <title>Соня × Антон — один год вместе</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#fff3eb;background:#100d19}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden}
+    .stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#100d19}
+    .ambient{position:absolute;inset:-40px;background-position:center;background-size:cover;filter:blur(35px) brightness(.28);transform:scale(1.05);pointer-events:none}
+    #film{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+    button{font:600 14px/1.2 Inter,"Segoe UI",Arial,sans-serif;color:#fff3eb;cursor:pointer}
+    button:focus-visible,input:focus-visible{outline:2px solid #f4bbca;outline-offset:4px}
+    .start{position:fixed;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);padding:17px 29px;border:1px solid #ffe0e5;border-radius:999px;background:#f4bbca;color:#301927;font-size:17px;box-shadow:0 8px 40px #08050caa,0 0 35px #e9a8bf55}
+    .start[hidden]{display:none}
+    .controls{position:fixed;z-index:2;bottom:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:30px max(22px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:linear-gradient(transparent,#100b16db);transition:opacity .3s}
+    .controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #ffffff38;border-radius:50%;background:#241a2dbb;backdrop-filter:blur(12px);font-size:19px}
+    #seek{flex:1;min-width:30px;accent-color:#f4bbca;height:4px;cursor:pointer}
+    .time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .controls-hidden .controls{opacity:0;pointer-events:none}
+    .controls-hidden .controls:focus-within{opacity:1;pointer-events:auto}
+    .notice{position:fixed;z-index:4;top:18px;left:50%;transform:translateX(-50%);max-width:90vw;border-radius:16px;background:#241a2eeb;padding:10px 16px;font-size:13px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+    .notice.show{opacity:1}
+    .mobile-caption{display:none}
+    @media(max-width:700px) and (orientation:portrait){
+      #film{object-fit:cover}
+      .controls{gap:8px;padding-inline:10px}
+      .controls button{width:36px;height:36px}
+      .time{font-size:10px}
+      .mobile-caption{display:block;position:fixed;left:0;right:0;bottom:65px;padding:26px 20px 12px;text-align:center;pointer-events:none;background:linear-gradient(transparent,#100d19dc);text-shadow:0 2px 10px #000}
+      .mobile-caption p{font-size:clamp(17px,4.8vw,25px);font-weight:600;line-height:1.3;margin:0}
+      .mobile-message{display:none}
+      .intro .mobile-caption{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){.controls,.notice{transition:none}}
+  </style>
+</head>
+<body class="intro">
+  <main class="stage" aria-label="Клип Сони и Антона">
+    <div class="ambient" id="ambient"></div>
+    <canvas id="film" width="1920" height="1080" aria-label="Клип с фотографиями, перепиской и субтитрами"></canvas>
+  </main>
+  <button class="start" id="start" hidden>▶ Смотреть</button>
+  <div class="mobile-caption"><p id="mobileLyric"></p><span class="mobile-message"></span></div>
+  <div class="controls" aria-label="Управление воспроизведением">
+    <button id="play" aria-label="Воспроизвести">▶</button>
+    <span class="time" id="elapsed">00:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция клипа">
+    <span class="time" id="total">--:--</span>
+    <button id="full" aria-label="На весь экран" title="На весь экран">⛶</button>
+  </div>
+  <audio id="audio" preload="auto" playsinline></audio>
+  <div class="notice" id="notice" role="status"></div>
+  <script src="film.js"></script>
+</body>
+</html>
